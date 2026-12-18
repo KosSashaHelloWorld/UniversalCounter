@@ -52,7 +52,18 @@ The current release is **1.0.0** (`versionCode 1`). Build it with:
 ./gradlew clean assembleRelease lintRelease
 ```
 
-Release artifacts are written to `app/build/outputs/apk/release/`. The default configuration produces an unsigned release APK; configure a private release signing key in Android Studio or a secure CI environment before distribution. Signing credentials and keystores are excluded from version control.
+Release artifacts are written to `app/build/outputs/apk/release/`.
+
+For a signed installable release, place your private keystore in the project root and create `keystore.properties`:
+
+```properties
+storeFile=my-release-key.jks
+keyAlias=your_alias
+storePassword=your_keystore_password
+keyPassword=your_key_password
+```
+
+The signed APK is generated as `app/build/outputs/apk/release/app-release.apk`. Without this file, Gradle produces an unsigned APK that Android cannot install. Both `keystore.properties` and keystores are excluded from version control.
 
 ## Usage
 
